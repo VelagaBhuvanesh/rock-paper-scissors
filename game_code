@@ -1,0 +1,35 @@
+import random
+
+game = ['rock', 'paper', 'scissors']
+
+def check_winner(user, computer):
+    # rules: key beats value
+    rules = {
+        "rock": "scissors",
+        "scissors": "paper",
+        "paper": "rock"
+    }
+
+    if user == computer:
+        return "It's a tie!!"
+    elif rules[user] == computer:
+        return "You won!!"
+    else:
+        return "Computer won!!"
+
+user_ans = "yes"
+
+while user_ans == "yes":
+    choice_game = random.choice(game)  # computer choice
+    user_game = input("Enter your choice (rock/paper/scissors): ").lower()
+
+    if user_game not in game:
+        print("ERROR: Enter valid entry!!")
+    else:
+        print(f"Your input: {user_game}")
+        print(f"Computer choice: {choice_game}")
+        print(check_winner(user_game, choice_game))  # call the function
+
+    user_ans = input("Do you want to play again? (yes/no): ").lower()
+
+print("Thanks for playing! 👋")
